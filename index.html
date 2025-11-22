@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Caesar Cipher Playground</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Interactive cryptography demo</p>
+        <h1>Caesar Cipher Playground</h1>
+        <p class="lede">
+          Explore the classic substitution cipher from <code>caesar_cipher.py</code>.
+          Choose whether to encrypt or decrypt text, tune the shift value, and
+          see the live results instantly.
+        </p>
+      </div>
+      <button id="theme-toggle" type="button" aria-label="Toggle theme">
+        Toggle theme
+      </button>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>Try it out</h2>
+        <form id="cipher-form">
+          <fieldset class="operation-choice">
+            <legend>Operation</legend>
+            <label>
+              <input type="radio" name="operation" value="encrypt" checked />
+              Encrypt
+            </label>
+            <label>
+              <input type="radio" name="operation" value="decrypt" />
+              Decrypt
+            </label>
+          </fieldset>
+
+          <label class="field">
+            <span>Message</span>
+            <textarea
+              id="message-input"
+              rows="4"
+              placeholder="Type or paste text you want to transform..."
+              required
+            ></textarea>
+          </label>
+
+          <label class="field shift-field">
+            <span>Shift (−25 to 25)</span>
+            <div class="shift-inputs">
+              <input
+                type="range"
+                id="shift-slider"
+                min="-25"
+                max="25"
+                value="3"
+              />
+              <input
+                type="number"
+                id="shift-input"
+                min="-25"
+                max="25"
+                value="3"
+                required
+              />
+            </div>
+          </label>
+
+          <button type="submit">Run Cipher</button>
+        </form>
+      </section>
+
+      <section class="panel result-panel" aria-live="polite">
+        <h2>Result</h2>
+        <p id="result-placeholder">Your output will appear here.</p>
+        <pre id="result-output" class="hidden" tabindex="0"></pre>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="history-header">
+          <h2>Recent operations</h2>
+          <button id="clear-history" type="button">Clear history</button>
+        </div>
+        <ul id="history-list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Built from the original CLI tool in <code>caesar_cipher.py</code>. View
+        the source or extend it with new cipher experiments.
+      </p>
+    </footer>
+
+    <script src="main.js" defer></script>
+  </body>
+</html>
